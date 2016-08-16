@@ -1,12 +1,9 @@
-#summary API Documentation
-#labels Documentation,Featured
-
 Contents
 ========
 
-  * [ApiDocumentation#Introduction Introduction]
-  * [ApiDocumentation#Usage Usage]
-  * [ApiDocumentation#Input_Options Input Options]
+  * [Introduction][ApiDocumentation#Introduction]
+  * [Usage][ApiDocumentation#Usage]
+  * [Input Options][ApiDocumentation#Input_Options]
     * [ApiDocumentation#Specifying_Input_Images Specifying Input Images]
     * [ApiDocumentation#Mipmap_Generation Mipmap Generation]
     * [ApiDocumentation#Alpha_Mode Alpha Mode]
@@ -186,9 +183,9 @@ void InputOptions::setAlphaMode(AlphaMode alphaMode);
 
 Where the `alphaMode` argument has one of the following values:
 
-  * !AlphaMode_None
-  * !AlphaMode_Transparency
-  * !AlphaMode_Premultiplied
+  * AlphaMode_None
+  * AlphaMode_Transparency
+  * AlphaMode_Premultiplied
 
 When the `alphaMode` is `AlphaMode_None` the alpha and color channels are processed independently. However, if the alpha is used for transparency it should be set to `AlphaMode_Transparency`, except when the alpha is premultiplied, in which case `AlphaMode_Premultiplied` should be used. The default `alphaMode` is `AlphaMode_None`.
 
