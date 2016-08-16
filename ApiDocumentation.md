@@ -1,8 +1,8 @@
 Contents
 ========
 
-  * [Introduction][ApiDocumentation#Introduction]
-  * [Usage][ApiDocumentation#Usage]
+  * [[Introduction|ApiDocumentation#Introduction]]
+  * [Usage](ApiDocumentation#Usage)
   * [Input Options][ApiDocumentation#Input_Options]
     * [ApiDocumentation#Specifying_Input_Images Specifying Input Images]
     * [ApiDocumentation#Mipmap_Generation Mipmap Generation]
