@@ -1,35 +1,34 @@
 Contents
 ========
 
-  * [[Introduction|ApiDocumentation#introduction]]
-  * [Usage](ApiDocumentation#usage)
-  * [Input Options](#Input_Options)
-    * [ApiDocumentation#Specifying_Input_Images Specifying Input Images]
-    * [ApiDocumentation#Mipmap_Generation Mipmap Generation]
-    * [ApiDocumentation#Alpha_Mode Alpha Mode]
-    * [ApiDocumentation#Gamma_Correction Gamma Correction]
-    * [ApiDocumentation#Processing_Normal_Maps Processing Normal Maps]
-    * [ApiDocumentation#Generating_Normal_Maps Generating Normal Maps]
-    * [ApiDocumentation#Image_Resizing Image Resizing]
-    * [ApiDocumentation#Color_Transforms Color Transforms]
-  * [ApiDocumentation#Compression_Options Compression Options]
-    * [ApiDocumentation#Compression_Formats Compression Formats]
-    * [ApiDocumentation#Compression_Quality Compression Quality]
-    * [ApiDocumentation#GPU_Acceleration GPU Acceleration]
-    * [ApiDocumentation#Color_Weighting Color Weighting]
-    * [ApiDocumentation#Pixel_Format_Conversion Pixel Format Conversion]
-    * [ApiDocumentation#Quantization Quantization]
-  * [ApiDocumentation#Output_Options Output Options]
-    * [ApiDocumentation#Output_Handler Output Handler]
-    * [ApiDocumentation#Producing_DDS_Files Producing DDS Files]
-    * [ApiDocumentation#Reporting_Progress Reporting Progress]
-    * [ApiDocumentation#Handling_Errors Handling Errors]
+  * [Introduction](#introduction)
+  * [Usage](#usage)
+  * [Input Options](#input_options)
+    * [Specifying Input Images](#specifying_input_images)
+    * [Mipmap Generation](#mipmap_generation)
+    * [Alpha Mode](#alpha_mode)
+    * [Gamma Correction](#gamma_correction)
+    * [Processing Normal Maps](#processing_normal_maps)
+    * [Generating Normal Maps](#generating_normal_maps)
+    * [Image Resizing](#image_resizing)
+    * [Color Transforms](#color_transforms)
+  * [Compression Options](#compression_options)
+    * [Compression Formats](#compression_formats)
+    * [Compression Quality](#compression_quality)
+    * [GPU Acceleration](#gpu_acceleration)
+    * [Color Weighting](#color_weighting)
+    * [Pixel Format Conversion](#pixel_format_conversion)
+    * [Quantization](#quantization)
+  * [Output Options](#output_options)
+    * [Output Handler](#output_handler)
+    * [Producing DDS Files](#producing_dds_files)
+    * [Handling Errors](#handling_errors)
 
 
 Introduction
 ============
 
-The NVIDIA Texture Tools library (NVTT for short) is a C++ library that allows you to create textures compressed in any of the DX10 texture formats, and apply certain transformations to them such as mipmap generation, and normal map conversion.
+The NVIDIA Texture Tools library (NVTT for short) is a C++ library that allows you to create textures compressed in any of the D3D11 texture formats, and apply certain transformations to them such as mipmap generation, and normal map conversion.
 
 There are also bindings for other languages, see [LanguageBindings].
 
@@ -37,9 +36,9 @@ There are also bindings for other languages, see [LanguageBindings].
 Usage
 =====
 
-By default NVTT is compiled as a shared library. To use it in your application you only have to link it implicitly. With gcc that's achieved using `-lnvtt`, and with Visual Studio you have to add `nvtt.lib` to the Linker -> Input -> Additional Dependencies field of the project settings. For compilation instructions see [CompilationInstructions].
+By default NVTT is compiled as a shared library. To use it in your application you only have to link it implicitly. With gcc/clang that's achieved using `-lnvtt`, and with Visual Studio you have to add `nvtt.lib` to the Linker -> Input -> Additional Dependencies field of the project settings. For detailed compilation instructions see [CompilationInstructions].
 
-In order to access the API you only have to include the [nvtt.h](http://code.google.com/p/nvidia-texture-tools/source/browse/trunk/src/nvtt/nvtt.h) header file:
+In order to access the API you only have to include the [nvtt.h](https://github.com/castano/nvidia-texture-tools/blob/master/src/nvtt/nvtt.h) header file:
 
 ```C++
 #include <nvtt/nvtt.h>
@@ -171,7 +170,8 @@ Where the `wrapMode` argument must have one the following values:
 Note that the `wrapMode` is also used for other image processing operations, like normal map generation. So, it's a good idea to set it even if you are not generating mipmaps. The default `wrapMode` is `WrapMode_Mirror`.
 
 
-## Alpha Mode
+Alpha Mode
+----------
 
 The contents of the alpha channel influences the mipmap generation and compression of the images. If the alpha channel contains transparency information that can be taken into account to produce more accurate results. 
 
@@ -190,7 +190,8 @@ Where the `alphaMode` argument has one of the following values:
 When the `alphaMode` is `AlphaMode_None` the alpha and color channels are processed independently. However, if the alpha is used for transparency it should be set to `AlphaMode_Transparency`, except when the alpha is premultiplied, in which case `AlphaMode_Premultiplied` should be used. The default `alphaMode` is `AlphaMode_None`.
 
 
-## Gamma Correction
+Gamma Correction
+----------------
 
 For a good discussion about why gamma correction is important and why you should filter your images in linear space, read [Jon Blow's Mipmapping article at the Inner Product](http://number-none.com/product/Mipmapping,%20Part%202/index.html).
 
@@ -207,7 +208,8 @@ inputOptions.setGamma(1.0f, 1.0f);
 ```
 
 
-## Processing Normal Maps
+Processing Normal Maps
+----------------------
 
 If the input image is a normal map, it may require some special treatment. For example, gamma correction won't be applied, and some operations will only be active for normal maps. To indicate that the input image is a normal map the following method is used:
 
@@ -222,7 +224,8 @@ void InputOptions::setNormalizeMipmaps(bool normalizeMipmaps);
 ```
 
 
-## Generating Normal Maps
+Generating Normal Maps
+----------------------
 
 *TODO*: Explain how normal maps are generated from color images or height maps.
 
@@ -254,7 +257,8 @@ Mipmap generation behaves as with regular normal maps. The input images are firs
 *TODO*: Normal map conversion is only done to the input images. Mipmaps are generated from the normal map as usual.
 
 
-## Image Resizing
+Image Resizing
+--------------
 
 It's possible to constrain the size of the textures to a certain limit. This is accomplished with the following method:
 
@@ -278,7 +282,8 @@ where `RoundMode` is one of the following:
 The default round mode is none.
 
 
-## Color Transforms
+Color Transforms
+----------------
 
 The colors of the input image can also be transformed to a different color space. This transform is specified with the following method:
 
@@ -342,11 +347,11 @@ Where the indices represent the following channels or values:
 
 
 
-# Compression Options
+Compression Options
+====================
 
-*TODO*
-
-## Compression Formats
+Compression Formats
+-------------------
 
 NVTT supports all the !Direct3D10 block compression formats and some variations that use these formats to represent normals or to represent colors with higher quality. The compression format is specified as follows:
 
@@ -417,11 +422,14 @@ The following table indicates what compressor types are available for each of th
 | BC3n | Yes       | Yes      |              |           |
 | BC4  | Yes       | Yes      | Yes          |           |
 | BC5  | Yes       | Yes      | Yes          |           |
+| BC6  |           | Yes      |              |           |
+| BC7  |           | Yes      |              |           |
 
 Selecting a compression quality that's not available won't produce any error, but instead it will fall back to another compression mode. If `Quality_Production` is not available, `Quality_Normal` will be used instead, and if `Quality_Normal` is not available, `Quality_Fastest` will be used. `Quality_Highest` will never be used as a fallback.
 
 
-## GPU Acceleration
+GPU Acceleration
+----------------
 
 Not all the compressors are GPU accelerated. Some formats can be compressed relatively fast, but others are much more expensive. Currently GPU acceleration is implemented only for the slowest compression modes, as shown in the following table:
 
@@ -434,6 +442,8 @@ Not all the compressors are GPU accelerated. Some formats can be compressed rela
 | BC3n |                   |
 | BC4  |                   |
 | BC5  |                   |
+| BC6  |                   |
+| BC7  |                   |
 
 High quality texture compression is a complex problem that would be very hard to solve using traditional GPGPU approaches (that is, using the graphics API, vertex, and fragment shaders). For this reason GPU compression is implemented in CUDA. Note that currently, CUDA is only available on NVIDIA !GeForce 8 series.
 
@@ -445,7 +455,9 @@ compressor.enableCudaAcceleration(false);
 
 The GPU compressors do not provide exactly the same result as the CPU compressors. However, the difference between the two compressors is always very small and not noticeable to the eye.
 
-## Color Weighting
+
+Color Weighting
+---------------
 
 By default, the compression error is measured for each channel uniformly. However, for some images it makes more sense to measure the error in a perceptual color space. This can be achieved with the following function:
 
@@ -526,7 +538,9 @@ void CompressionOptions::setQuantization(bool colorDithering, bool alphaDitherin
 
 *TODO* Explain binary alpha, alpha threshold.
 
-# Output Options
+
+Output Options
+==============
 
 The most simple way of configuring the output options is by only providing the name of the file that will contain the resulting DDS texture:
 
@@ -534,27 +548,27 @@ The most simple way of configuring the output options is by only providing the n
 OutputOptions::setFileName(const char *);
 ```
 
-
+If you don't want to use the standard file output, you can provide a custom output handler with:
 
 ```C++
 OutputOptions::setOutputHandler(OutputHandler *);
 ```
 
 
-## Output Handler
+Output Handler
+--------------
 
 The output handler is an interface that defines these three methods:
 
 ```C++
-virtual void beginImage(int size, int width, int height, int depth, int face, int miplevel) = 0;
-virtual bool writeData(const void * data, int size) = 0;
-virtual void endImage() = 0;
+void beginImage(int size, int width, int height, int depth, int face, int miplevel);
+bool writeData(const void * data, int size);
+void endImage();
 ```
 
-Applications need to implement this interface in order to receive compressed textures from the compressor. The `writeData` method is first called with the contents of the texture header, and after that, the compressor calls `beginImage` and `endImage` to delimitate the data that corresponds to each image of the texture. You can use these two methods for example to allocate and deallocate temporary memory to hold the data 
-received through the `writeData` method.
+Applications need to implement this interface in order to receive compressed textures from the compressor. The `writeData` method is first called with the contents of the texture header (if any), and after that, the compressor calls `beginImage` and `endImage` to delimitate the data that corresponds to each image of the texture. You can use these two methods for example to allocate and deallocate temporary memory to hold the data received through the `writeData` method.
 
-Note that some compressors output one compressed block at a time, while others output one image at a time, so your implementation of the `OutputHanlder` needs to be designed to handle multiple consecutive calls to `writeData` for each compressed image.
+Note that some compressors output one compressed block at a time, others one line at a time, while others output one image at a time. Your implementation of the `OutputHanlder` needs to be able to handle multiple consecutive calls to `writeData` for each compressed image.
 
 
 Producing Texture Files
@@ -566,7 +580,7 @@ By default the compressor calls the `writeData` method with the contents of a te
 outputOptions.setOutputHeader(false);
 ```
 
-If however, you want to generate a texture file, you can choose what container format as follows:
+If however, you want to generate a texture file, you can choose the container format as follows:
 
 ```C++
 outputOptions.setContainer(container);
@@ -578,12 +592,6 @@ where container is one of:
  * `Container_DDS10`
 
 In the future it may be interesting to add support for other formats such as [VTF](http://developer.valvesoftware.com/wiki/Valve_Texture_Format) or [KTX](http://www.khronos.org/opengles/sdk/tools/KTX/file_format_spec/).
-
-
-Reporting Progress
-------------------
-
-*TODO*
 
 
 Handling Errors
@@ -598,7 +606,7 @@ OutputOptions::setErrorHandler(ErrorHandler *);
 The `ErrorHandler` interface has a single method:
 
 ```C++
-virtual void error(Error e) = 0;
+void error(Error e);
 ```
 
 That receives one of these error codes:
@@ -610,7 +618,7 @@ That receives one of these error codes:
   * Error_FileOpen
   * Error_FileWrite
 
-It's possible to translate the error codes to strings using the following function:
+You can translate the error codes to strings using the following function:
 
 ```C++
 const char * nvtt::errorString(Error e);
