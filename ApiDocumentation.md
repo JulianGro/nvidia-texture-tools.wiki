@@ -353,7 +353,7 @@ Compression Options
 Compression Formats
 -------------------
 
-NVTT supports all the !Direct3D10 block compression formats and some variations that use these formats to represent normals or to represent colors with higher quality. The compression format is specified as follows:
+NVTT supports all the Direct3D10 block compression formats and some variations that use these formats to represent normals or to represent colors with higher quality. The compression format is specified as follows:
 
 ```C++
 compressionOptions.setFormat(format);
@@ -445,7 +445,7 @@ Not all the compressors are GPU accelerated. Some formats can be compressed rela
 | BC6  |                   |
 | BC7  |                   |
 
-High quality texture compression is a complex problem that would be very hard to solve using traditional GPGPU approaches (that is, using the graphics API, vertex, and fragment shaders). For this reason GPU compression is implemented in CUDA. Note that currently, CUDA is only available on NVIDIA !GeForce 8 series.
+High quality texture compression is a complex problem that would be very hard to solve using traditional GPGPU approaches (that is, using the graphics API, vertex, and fragment shaders). For this reason GPU compression is implemented in CUDA. Note that currently, CUDA is only available on NVIDIA GeForce 8 series.
 
 When available, CUDA compression is enabled by default, but can be disabled as follows:
 
