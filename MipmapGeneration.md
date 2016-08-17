@@ -2,10 +2,10 @@
 ## References
 
   * Jon Blow articles in Game Developer Magazine:
-    * [http://number-none.com/product/Mipmapping,%20Part%201/index.html Mipmapping, Part 1]
-    * [http://number-none.com/product/Mipmapping,%20Part%202/index.html Mipmapping, Part 2]
+    * [Mipmapping, Part 1](http://number-none.com/product/Mipmapping,%20Part%201/index.html)
+    * [Mipmapping, Part 2](http://number-none.com/product/Mipmapping,%20Part%202/index.html)
 
-  * [http://developer.nvidia.com/object/np2_mipmapping.html Non-Power-of-Two Mipmapping]
+  * [Non-Power-of-Two Mipmapping](http://nvidia.com/object/np2_mipmapping.html
 
 ## Conclusions
 
@@ -20,4 +20,4 @@ Here are some of my findings:
   * Gamma correction produces more correct results, but sometimes enhances the ringing artifacts.
 
 More stuff:
-  * For HDR images box filters work best, the higher the discontinuitites the higher the ringing artifacts.
+  * For HDR images box filters work best, the higher the discontinuities the higher the ringing artifacts.
