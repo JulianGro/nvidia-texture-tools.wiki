@@ -5,7 +5,7 @@
     * [Mipmapping, Part 1](http://number-none.com/product/Mipmapping,%20Part%201/index.html)
     * [Mipmapping, Part 2](http://number-none.com/product/Mipmapping,%20Part%202/index.html)
 
-  * [Non-Power-of-Two Mipmapping](http://nvidia.com/object/np2_mipmapping.html
+  * [Non-Power-of-Two Mipmapping](http://nvidia.com/object/np2_mipmapping.html)
 
 ## Conclusions
 
