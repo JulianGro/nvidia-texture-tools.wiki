@@ -38,7 +38,7 @@ As described by [Christer Ericson](http://realtimecollisiondetection.net/blog/?p
 
 Usually 3D normals are stored using only two components and the normal is reconstructed using an orthogonal projection:
 
-`z = sqrt(1 - x*x - y*y)`
+`z = sqrt(1 - saturate(x*x - y*y))`
 
 This is easy to compute on your shaders and has the advantage of providing more detail near the top of the hemisphere, that is flat normals are represented more accurately.
 
