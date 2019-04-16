@@ -46,7 +46,7 @@ In order to access the API you only have to include the [nvtt.h](https://github.
 
 All the members of the API are in the `nvtt` namespace. Members outside of the `nvtt` namespace should not be considered public and are subject to change. If you want your code to always stay compatible with the latest release of NVTT, you should not include other headers, nor use members outside of the `nvtt` namespace.
 
-As new features are added to NVTT, binary compatibility will always be preserved. That should allow upgrading to new versions without even having to recompile the application code.
+As new features are added to NVTT, binary compatibility will be preserved through minor updates. That should allow upgrading to new versions without having to recompile the application code.
 
 The most important function of the NVTT API is the following:
 
