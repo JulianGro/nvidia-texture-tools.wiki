@@ -135,7 +135,7 @@ Where `filter` is one of the following options:
   * MipmapFilter_Triangle
   * MipmapFilter_Kaiser
 
-`MipmapFilter_Box` is a [polyphase box filter](http://developer.nvidia.com/object/np2_mipmapping.html). It's the default option and good choice for most cases. It's also much faster than the other filters.
+`MipmapFilter_Box` is a [polyphase box filter](http://www.nvidia.com/object/np2_mipmapping.html). It's the default option and good choice for most cases. It's also much faster than the other filters.
 
 `MipmapFilter_Triangle` uses a triangle filter. The kernel has a larger width and thus produces blurrier results than the box filter.
 
