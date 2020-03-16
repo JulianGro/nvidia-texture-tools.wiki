@@ -23,7 +23,7 @@ A later [whitepaper](http://developer.nvidia.com/object/real-time-ycocg-dxt-comp
 | GeForce 8800 GTX | 1,690 MP/s | 939 MP/s     |
 | GeForce 8600 GTS | 520 MP/s   | 279 MP/s     |
 
-Peter Uliciansky optimized Waveren's algorithm further and published his results in this thread: [Extreme DXT Compression, New algorithm for real-time DXT compression](http://developer.nvidia.com/forums/index.php?showtopic=1737).
+Peter Uliciansky optimized Waveren's algorithm further and published his results in this pdf: [Extreme DXT Compression, New algorithm for real-time DXT compression](http://www.cauldron.sk/files/extreme_dxt_compression.pdf).
 
 | *CPU*                   | *DXT1*     | *DXT5*     |
 |-------------------------|------------|------------|
