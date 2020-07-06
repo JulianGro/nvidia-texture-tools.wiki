@@ -590,8 +590,7 @@ where container is one of:
 
  * `Container_DDS`
  * `Container_DDS10`
-
-In the future it may be interesting to add support for other formats such as [VTF](http://developer.valvesoftware.com/wiki/Valve_Texture_Format) or [KTX](http://www.khronos.org/opengles/sdk/tools/KTX/file_format_spec/).
+ * `Container_KTX`
 
 
 Handling Errors
